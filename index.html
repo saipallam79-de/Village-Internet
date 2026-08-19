@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Village Internet Usage Survey and Digital Awareness Portal" />
+  <title>ConnectVillage | Internet Usage Survey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" data-route="home"><span class="brand-mark">↗</span><span>Connect<span>Village</span></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#home" data-route="home">Overview</a>
+        <a href="#survey" data-route="survey">Survey</a>
+        <a href="#dashboard" data-route="dashboard">Insights</a>
+        <a href="#awareness" data-route="awareness">Learn</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Open menu">☰</button>
+      <a class="header-cta" href="#survey" data-route="survey">Take the survey <span>→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="page-section active-section">
+      <div class="hero-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Community-led digital inclusion</p>
+          <h1>Better access<br><em>starts here.</em></h1>
+          <p class="hero-text">A living picture of how our villages connect, learn, work and grow online.</p>
+          <div class="hero-actions"><a class="button button-dark" href="#survey" data-route="survey">Share your experience <span>→</span></a><a class="text-link" href="#dashboard" data-route="dashboard">Explore the insights <span>↗</span></a></div>
+        </div>
+        <div class="hero-art" role="img" aria-label="A community member using a smartphone outdoors">
+          <div class="hero-photo"></div>
+          <div class="hero-stamp"><strong>50</strong><span>voices<br>and counting</span></div>
+          <div class="hero-note"><span class="note-line"></span><span>One village.<br>Many possibilities.</span></div>
+        </div>
+      </div>
+      <div class="stat-strip">
+        <div><strong id="home-respondents">50</strong><span>respondents</span></div><div><strong id="home-users">84%</strong><span>are online</span></div><div><strong>6.2 hrs</strong><span>weekly average</span></div><div class="strip-note">Every response helps shape a more connected tomorrow.</div>
+      </div>
+      <div class="intro-grid">
+        <div><p class="eyebrow">Why this matters</p><h2>Connection is more than a signal.</h2></div>
+        <div class="intro-body"><p>When the internet reaches a village, opportunity travels with it. A student can find a lesson, a farmer can check market prices, and a family can access care without leaving home.</p><p>This portal turns everyday experiences into a clear view of what is working and where support can make the biggest difference.</p><a class="text-link" href="#awareness" data-route="awareness">Browse practical guides <span>→</span></a></div>
+      </div>
+      <div class="feature-row"><article class="feature-card feature-green"><span class="feature-icon">⌁</span><p class="eyebrow">The big picture</p><h3>See the signal behind the numbers.</h3><a href="#dashboard" data-route="dashboard">View live insights →</a></article><article class="feature-card feature-yellow"><span class="feature-icon">✦</span><p class="eyebrow">Small steps</p><h3>Build confidence, one click at a time.</h3><a href="#awareness" data-route="awareness">Learn something useful →</a></article><article class="feature-card feature-cream"><span class="feature-icon">◎</span><p class="eyebrow">Your voice</p><h3>Help your community be counted.</h3><a href="#survey" data-route="survey">Add your response →</a></article></div>
+    </section>
+
+    <section id="survey" class="page-section">
+      <div class="section-heading"><div><p class="eyebrow">Field survey · 04 minutes</p><h2>Tell us about your<br><em>digital day.</em></h2></div><p class="heading-aside">There are no wrong answers. Your honest experience helps local leaders understand what the numbers cannot.</p></div>
+      <form id="survey-form" class="survey-layout">
+        <div class="survey-main">
+          <div class="form-step"><span class="step-num">01</span><div class="step-content"><h3>About you</h3><p class="field-note">This helps us understand who the village internet serves.</p><div class="field-grid"><label>Age group<select name="age" required><option value="">Select age group</option><option>Under 18</option><option>18–30</option><option>31–45</option><option>46–60</option><option>60+</option></select></label><label>Gender<select name="gender" required><option value="">Select an option</option><option>Woman</option><option>Man</option><option>Non-binary</option><option>Prefer not to say</option></select></label></div></div></div>
+          <div class="form-step"><span class="step-num">02</span><div class="step-content"><h3>Your access</h3><p class="field-note">Think about the devices and connection you use most.</p><fieldset><legend>Do you currently have access to a smartphone?</legend><div class="choice-row"><label class="choice"><input type="radio" name="smartphone" value="Yes" required><span>Yes, my own</span></label><label class="choice"><input type="radio" name="smartphone" value="Shared"><span>Yes, shared</span></label><label class="choice"><input type="radio" name="smartphone" value="No"><span>Not yet</span></label></div></fieldset><fieldset><legend>How often do you use the internet?</legend><div class="choice-row"><label class="choice"><input type="radio" name="frequency" value="Every day" required><span>Every day</span></label><label class="choice"><input type="radio" name="frequency" value="A few times a week"><span>A few times a week</span></label><label class="choice"><input type="radio" name="frequency" value="Rarely"><span>Rarely</span></label><label class="choice"><input type="radio" name="frequency" value="Never"><span>Never</span></label></div></fieldset><label class="range-label">On a typical day, how many hours are you online? <output id="hours-output">2 hours</output><input type="range" name="hours" min="0" max="8" value="2" step="0.5" id="hours-range"></label></div></div>
+          <div class="form-step"><span class="step-num">03</span><div class="step-content"><h3>What brings you online?</h3><p class="field-note">Choose the one purpose that matters most to you.</p><div class="purpose-grid"><label class="purpose-choice"><input type="radio" name="purpose" value="Education" required><span>◫<b>Education</b></span></label><label class="purpose-choice"><input type="radio" name="purpose" value="Entertainment"><span>◉<b>Entertainment</b></span></label><label class="purpose-choice"><input type="radio" name="purpose" value="Agriculture"><span>⌁<b>Agriculture</b></span></label><label class="purpose-choice"><input type="radio" name="purpose" value="Banking"><span>◌<b>Banking</b></span></label><label class="purpose-choice"><input type="radio" name="purpose" value="Employment"><span>↗<b>Employment</b></span></label><label class="purpose-choice"><input type="radio" name="purpose" value="Communication"><span>⌕<b>Communication</b></span></label></div></div></div>
+          <div class="form-step"><span class="step-num">04</span><div class="step-content"><h3>What gets in the way?</h3><p class="field-note">Select the biggest challenge you face.</p><div class="problem-list"><label><input type="radio" name="problem" value="Poor network connectivity" required><span>◌</span>Poor network connectivity</label><label><input type="radio" name="problem" value="High cost of data"><span>₹</span>High cost of data</label><label><input type="radio" name="problem" value="Lack of digital knowledge"><span>?</span>Lack of digital knowledge</label><label><input type="radio" name="problem" value="Language barriers"><span>अ</span>Language barriers</label><label><input type="radio" name="problem" value="No major problem"><span>✓</span>No major problem</label></div></div></div>
+          <button class="button button-dark submit-button" type="submit">Submit my response <span>→</span></button><p id="form-status" class="form-status" role="status"></p>
+        </div>
+        <aside class="survey-aside"><div class="aside-card"><span class="aside-number">01</span><p>Every response stays anonymous and is used only to understand community needs.</p><div class="aside-rule"></div><strong>48</strong><span>responses this month</span></div><div class="quote-card">“The internet helped my daughter continue school from home.”<small>— Survey response, Rampur</small></div></aside>
+      </form>
+    </section>
+
+    <section id="dashboard" class="page-section">
+      <div class="section-heading dashboard-heading"><div><p class="eyebrow">Community pulse · Updated now</p><h2>The village,<br><em>in numbers.</em></h2></div><div class="dashboard-actions"><span class="live-pill"><i></i> Live dataset</span><button class="download-button" id="download-data">↓ Export CSV</button></div></div>
+      <div class="metric-grid"><div class="metric-card"><span>Total respondents</span><strong id="metric-total">50</strong><small>+8 this month</small></div><div class="metric-card metric-accent"><span>Internet users</span><strong id="metric-users">42</strong><small id="metric-user-rate">84% of respondents</small></div><div class="metric-card"><span>Average daily use</span><strong id="metric-hours">2.8h</strong><small>Across all age groups</small></div><div class="metric-card"><span>Top challenge</span><strong class="metric-word" id="metric-problem">Poor network</strong><small>reported most often</small></div></div>
+      <div class="chart-grid"><article class="chart-panel large-chart"><div class="chart-top"><div><p class="eyebrow">Usage profile</p><h3>Who is connecting?</h3></div><span class="chart-legend"><i class="legend-green"></i> Online <i class="legend-grey"></i> Not online</span></div><div class="chart-canvas"><canvas id="age-chart"></canvas></div></article><article class="chart-panel"><div class="chart-top"><div><p class="eyebrow">Main purpose</p><h3>What brings us online?</h3></div></div><div class="donut-wrap"><canvas id="purpose-chart"></canvas><div class="donut-center"><strong id="top-purpose">Education</strong><span>top reason</span></div></div></article><article class="chart-panel"><div class="chart-top"><div><p class="eyebrow">Access friction</p><h3>What holds us back?</h3></div></div><div class="chart-canvas short-chart"><canvas id="problem-chart"></canvas></div></article><article class="chart-panel hours-panel"><div class="chart-top"><div><p class="eyebrow">Daily rhythm</p><h3>Hours spent online</h3></div></div><div class="chart-canvas short-chart"><canvas id="hours-chart"></canvas></div></article></div>
+      <div class="dashboard-foot"><p>Data is based on anonymous community responses. Add yours to keep the picture current.</p><a class="button button-outline" href="#survey" data-route="survey">Add response <span>→</span></a></div>
+    </section>
+
+    <section id="awareness" class="page-section">
+      <div class="section-heading"><div><p class="eyebrow">Learn at your own pace</p><h2>Useful knowledge,<br><em>made local.</em></h2></div><p class="heading-aside">Short, practical guides for the moments when a little confidence makes a big difference.</p></div>
+      <div class="learn-tabs" role="tablist"><button class="learn-tab active" data-learn="digital">Digital awareness</button><button class="learn-tab" data-learn="safety">Internet safety</button><button class="learn-tab" data-learn="services">Useful services</button></div>
+      <div id="learn-content" class="learn-grid"></div>
+    </section>
+  </main>
+  <footer><div class="footer-brand"><span class="brand-mark">↗</span><strong>ConnectVillage</strong></div><p>A community project for a more connected tomorrow.</p><span>© 2026</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
